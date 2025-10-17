@@ -1,5 +1,5 @@
 {{-- resources/views/admin/schedule.blade.php --}}
-@extends('layouts.admin')
+@extends('layout.admin.app')
 
 @section('content')
     <style type="text/css">
@@ -293,7 +293,7 @@
                 "serverSide": true,
                 "order": [],
                 "ajax": {
-                    "url": "{{ url('admin/ajax_list_schedule') }}",
+                    "url": "{{ url('api/admin/ajax_list_schedule') }}",
                     "type": "POST"
                 },
                 "columnDefs": [{
@@ -313,7 +313,7 @@
             var form = $("#form-schedule").serialize();
             $.ajax({
                 type: "POST",
-                url: "{{ url('admin/ajax_insert_formschedule') }}",
+                url: "{{ url('api/admin/ajax_insert_formschedule') }}",
                 data: form,
                 success: function(data) {
                     Swal.fire({
@@ -335,7 +335,7 @@
                 "serverSide": true,
                 "order": [],
                 "ajax": {
-                    "url": "{{ url('admin/ajax_list_asuransi') }}",
+                    "url": "{{ url('api/admin/ajax_list_asuransi') }}",
                     "type": "POST"
                 },
                 "columnDefs": [{
@@ -372,7 +372,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: "{{ url('admin/ajax_delete_schedule') }}/" + id,
+                        url: "{{ url('api/admin/ajax_delete_schedule') }}/" + id,
                         type: "POST",
                         dataType: "JSON",
                         success: function(data) {
@@ -413,7 +413,7 @@
             var form = $("#form-asuransi").serialize();
             $.ajax({
                 type: "POST",
-                url: "{{ url('admin/ajax_insert_formasuransi') }}",
+                url: "{{ url('api/admin/ajax_insert_formasuransi') }}",
                 data: form,
                 success: function(data) {
                     Swal.fire({
@@ -432,7 +432,7 @@
         function edit_asuransi_statusPel(id) {
             $('.modal-title').text('Update Status Pembayaran Asuransi');
             $.ajax({
-                url: "{{ url('admin/ajax_edit_asuransi_status') }}/" + id,
+                url: "{{ url('api/admin/ajax_edit_asuransi_status') }}/" + id,
                 type: "GET",
                 dataType: "JSON",
                 success: function(data) {
@@ -447,7 +447,7 @@
         function saveupdate_statusPelAsu() {
             $('#btnSaveupdate_statusPelAsu').text('saving...');
             $('#btnSaveupdate_statusPelAsu').attr('disabled', true);
-            var url = "{{ url('admin/ajax_update_asuransistatusPelAsu') }}";
+            var url = "{{ url('api/admin/ajax_update_asuransistatusPelAsu') }}";
             var titlenotif = "Data updated successfully";
 
             $.ajax({

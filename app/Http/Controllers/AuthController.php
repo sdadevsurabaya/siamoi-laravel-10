@@ -104,7 +104,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         Session::flash('message', '<div class="alert alert-success" role="alert">You have been logout!</div>');
-        return redirect()->route('auth.show');
+        return redirect()->route('login');
     }
 
     /* =========================================================
@@ -148,7 +148,7 @@ class AuthController extends Controller
         $this->sendEmail($user->email, $token, 'verify');
 
         Session::flash('message', '<div class="alert alert-success" role="alert">Congratulations! your account has been created, please activate your account soon.</div>');
-        return redirect()->route('auth.show');
+        return redirect()->route('login');
     }
 
     public function verify(Request $request)
@@ -159,20 +159,20 @@ class AuthController extends Controller
         $user = User::where('email', $email)->first();
         if (! $user) {
             Session::flash('message', '<div class="alert alert-danger" role="alert">Account activation failed, wrong email!</div>');
-            return redirect()->route('auth.show');
+            return redirect()->route('login');
         }
 
         $userToken = UserToken::where('token', $token)->first();
         if (! $userToken) {
             Session::flash('message', '<div class="alert alert-danger" role="alert">Account activation failed, wrong token!</div>');
-            return redirect()->route('auth.show');
+            return redirect()->route('login');
         }
 
         if (time() - (int)$userToken->date_created >= 60 * 60 * 24) {
             User::where('email', $email)->delete();
             UserToken::where('email', $email)->delete();
             Session::flash('message', '<div class="alert alert-danger" role="alert">Account activation failed, user token expired!</div>');
-            return redirect()->route('auth.show');
+            return redirect()->route('login');
         }
 
         $user->is_active = 1;
@@ -180,7 +180,7 @@ class AuthController extends Controller
         UserToken::where('email', $email)->delete();
 
         Session::flash('message', '<div class="alert alert-success" role="alert">'.$email.' Has been activated!. Please login.</div>');
-        return redirect()->route('auth.show');
+        return redirect()->route('login');
     }
 
     public function forgotPassword(Request $request)
@@ -219,19 +219,19 @@ class AuthController extends Controller
         $user = User::where('email', $email)->first();
         if (! $user) {
             Session::flash('message', '<div class="alert alert-danger" role="alert">Reset password failed. Wrong email!</div>');
-            return redirect()->route('auth.show');
+            return redirect()->route('login');
         }
 
         $userToken = UserToken::where('token', $token)->first();
         if (! $userToken) {
             Session::flash('message', '<div class="alert alert-danger" role="alert">Reset password failed, wrong token!</div>');
-            return redirect()->route('auth.show');
+            return redirect()->route('login');
         }
 
         if (time() - (int)$userToken->date_created >= 60 * 60 * 24) {
             UserToken::where('email', $email)->delete();
             Session::flash('message', '<div class="alert alert-danger" role="alert">Reset password failed, user token expired!</div>');
-            return redirect()->route('auth.show');
+            return redirect()->route('login');
         }
 
         session(['reset_email' => $email]);
@@ -242,7 +242,7 @@ class AuthController extends Controller
     public function changePassword(Request $request)
     {
         if (! session('reset_email')) {
-            return redirect()->route('auth.show');
+            return redirect()->route('login');
         }
 
         if ($request->isMethod('get')) {
@@ -263,7 +263,7 @@ class AuthController extends Controller
         Session::forget('reset_email');
 
         Session::flash('message', '<div class="alert alert-success" role="alert">Password has been changed. Please login!</div>');
-        return redirect()->route('auth.show');
+        return redirect()->route('login');
     }
 
     public function blocked()

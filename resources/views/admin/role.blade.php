@@ -6,42 +6,53 @@
     <div class="container-fluid">
         <!-- Page Heading -->
         <h1 class="h3 mb-4 text-gray-800" id="idx">{{ $title }}</h1>
-        <div class="row">
-            <div class="col-lg-6">
-                @error('menu')
-                    <div class="alert alert-danger" role="alert">{{ $message }}</div>
-                @enderror
-                {!! session('message') !!}
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            @error('menu')
+                                <div class="alert alert-danger" role="alert">{{ $message }}</div>
+                            @enderror
+                            {!! session('message') !!}
 
-                <a href="#" class="btn btn-dark mb-3" data-toggle="modal" data-target="#ModalAddRole">Add New Role</a>
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th scope="col">#</th>
-                            <th scope="col">Role</th>
-                            <th scope="col">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @php $i = 1; @endphp
-                        @foreach ($role as $r)
-                            <tr>
-                                <th scope="row">{{ $i }}</th>
-                                <td>{{ $r['role'] }}</td>
-                                <td>
-                                    <a href="{{ url('admin/roleaccess/' . $r['id']) }}"
-                                        class="badge badge-warning">Access</a>
-                                    <a href="#" class="badge badge-info" data-toggle="modal"
-                                        data-target="#ModalEditRole" data-id="{{ $r['id'] }}"
-                                        data-role="{{ $r['role'] }}">Edit</a>
-                                    <a href="#" class="badge badge-danger" data-toggle="modal"
-                                        data-target="#ModalDelRole" data-id="{{ $r['id'] }}">Delete</a>
-                                </td>
-                            </tr>
-                            @php $i++; @endphp
-                        @endforeach
-                    </tbody>
-                </table>
+                            <div class="table-responsive">
+                                <a href="#" class="btn btn-dark mb-3" data-toggle="modal"
+                                    data-target="#ModalAddRole">Add
+                                    New
+                                    Role</a>
+                                <table class="table table-bordered table-striped" style="width: 100%;">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Role</th>
+                                            <th scope="col">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @php $i = 1; @endphp
+                                        @foreach ($role as $r)
+                                            <tr>
+                                                <th scope="row">{{ $i }}</th>
+                                                <td>{{ $r['role'] }}</td>
+                                                <td>
+                                                    <a href="{{ url('admin/roleaccess/' . $r['id']) }}"
+                                                        class="badge badge-warning">Access</a>
+                                                    <a href="#" class="badge badge-info" data-toggle="modal"
+                                                        data-target="#ModalEditRole" data-id="{{ $r['id'] }}"
+                                                        data-role="{{ $r['role'] }}">Edit</a>
+                                                    <a href="#" class="badge badge-danger" data-toggle="modal"
+                                                        data-target="#ModalDelRole" data-id="{{ $r['id'] }}">Delete</a>
+                                                </td>
+                                            </tr>
+                                            @php $i++; @endphp
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

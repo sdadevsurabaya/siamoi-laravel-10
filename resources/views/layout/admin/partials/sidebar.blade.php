@@ -10,26 +10,29 @@
     </p>
     <hr class="sidebar-divider">
 
-    {{-- Nav Item - Pages Collapse Menu (menu & submenu disiapkan di controller) --}}
-    @foreach ($menu as $m)
+    {{-- Nav Item - Pages Collapse Menu (menu & submenu disiapkan di middleware) --}}
+    @foreach ($sidebarMenus as $m)
+        @php
+            $collapseId = 'menu-' . $m->id; // hindari ID duplikat/ber-spasi
+        @endphp
+
         <li class="nav-item">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#{{ $m['menu'] }}"
-                aria-expanded="true" aria-controls="{{ $m['menu'] }}">
-                <i class="{{ $m['icon'] }}"></i>
-                <span>{{ $m['menu'] }}</span>
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#{{ $collapseId }}"
+                aria-expanded="false" aria-controls="{{ $collapseId }}">
+                <i class="{{ $m->icon ?? 'fas fa-fw fa-folder' }}"></i>
+                <span>{{ $m->menu }}</span>
             </a>
 
-            <div id="{{ $m['menu'] }}" class="collapse" aria-labelledby="headingDataAset"
-                data-parent="#accordionSidebar">
+            <div id="{{ $collapseId }}" class="collapse" data-parent="#accordionSidebar">
                 <div class="bg-white py-2 collapse-inner rounded">
-                    <h6 class="collapse-header">{{ $m['menu'] }}</h6>
-                    @foreach ($m['submenus'] ?? [] as $sm)
-                        @if ($title == $sm['title'])
-                            <a class="collapse-item active"
-                                href="{{ url($sm['url']) }}"><span>{{ $sm['title'] }}</span></a>
-                        @else
-                            <a class="collapse-item" href="{{ url($sm['url']) }}"><span>{{ $sm['title'] }}</span></a>
-                        @endif
+                    <h6 class="collapse-header">{{ $m->menu }}</h6>
+
+                    @foreach ($m->submenus as $sm)
+                        <a class="collapse-item {{ isset($title) && $title === $sm->title ? 'active' : '' }}"
+                            href="{{ url($sm->url) }}">
+                            {{-- jika mau pakai icon submenu: <i class="{{ $sm->icon ?? 'fas fa-fw fa-circle' }}"></i> --}}
+                            <span>{{ $sm->title }}</span>
+                        </a>
                     @endforeach
                 </div>
             </div>

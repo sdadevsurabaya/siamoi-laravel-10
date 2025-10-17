@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,14 +9,17 @@ class UserMenu extends Model
 {
     use HasFactory;
 
-    protected $table = 'user_menu';
+    protected $table   = 'user_menu';
     public $timestamps = false;
 
     protected $fillable = ['menu'];
 
-    public function subMenus(): HasMany
+    public function submenus(): HasMany
     {
-        return $this->hasMany(UserSubMenu::class, 'menu_id');
+        return $this->hasMany(UserSubMenu::class, 'menu_id')
+            ->where('is_active', 1)
+            ->orderByRaw('LOWER(title) ASC')
+            ->orderBy('id', 'asc'); // tie-breaker
     }
 
     public function access(): HasMany
